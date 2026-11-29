@@ -1,0 +1,9 @@
+﻿# Ham kisisel veri ASLA repoya girmez
+data/raw/
+*.zip
+*Hesap_Hareketleri*.csv
+export*.xml
+conversations.json
+.ipynb_checkpoints/
+__pycache__/
+.DS_Store
