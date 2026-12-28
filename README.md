@@ -73,6 +73,23 @@ The whole box shifts down on late-night days, but the two boxes overlap a lot. T
 
 This part is exploratory. I looked at it after the main test, so I treat it as a pattern and not as a confirmed result.
 
+## Comparing similar days
+
+Late nights are not spread evenly: some months and weekdays have more of them. So I also compared days that were **similar before the night began**: same kind of weekday and month, with similar steps and videos the day before (causal inference, 530 days).
+
+First, I estimated how likely each day was to be a late-night day (propensity score). The two groups cover a similar range, so comparable days exist on both sides.
+
+![Propensity score overlap](figures/propensity_overlap.png)
+
+| Method | Idea | Estimated effect |
+|---|---|---:|
+| Naive difference | Compare the averages directly | −706 steps |
+| Matching | Pair each day with its most similar "twin" | −632 steps |
+| Inverse propensity weighting | Give more weight to unusual days | −745 steps |
+| Outcome model | Predict each day with and without YouTube | −751 steps |
+
+All methods point the same way. They only adjust for what I measured, so something I did not record, like exams or free days, could still explain part of the gap.
+
 ## What I cannot claim
 
 - **YouTube is not proven to be the cause.** Exam weeks or free days could affect both my nights and my steps.
@@ -86,6 +103,7 @@ This part is exploratory. I looked at it after the main test, so I treat it as a
 |---|---|
 | [`analysis.ipynb`](analysis.ipynb) | Reading the raw data, cleaning, hypothesis tests |
 | [`visualization.ipynb`](visualization.ipynb) | Charts |
+| [`causal.ipynb`](causal.ipynb) | Matching, weighting and outcome model |
 | [`data/processed/daily.csv`](data/processed/daily.csv) | One row per day |
 | [`figures/`](figures) | Saved charts |
 
@@ -103,5 +121,6 @@ jupyter notebook visualization.ipynb
 - [x] Prepare the data
 - [x] Test the main hypothesis
 - [x] Control for weekday and month
-- [ ] Compare each late night with similar days (causal inference)
+- [x] Compare late nights with similar days (causal inference)
+- [ ] Add confidence intervals to the causal estimates
 - [ ] Build an interactive website
